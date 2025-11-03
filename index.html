@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفصل الأول: صيانة الحاسب - تصميم تفاعلي</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- تحميل خطوط عربية أنيقة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* تخصيص الخط ليكون أكثر احترافية وقراءة */
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Tajawal', 'Cairo', 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 50%, #f1f5f9 100%);
+            min-height: 100vh;
+            line-height: 1.8;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 119, 182, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 180, 216, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        main {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+        
+        .font-extrabold {
+            font-weight: 900;
+        }
+        .section-card {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            border-radius: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            will-change: transform, opacity, box-shadow;
+            background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+            border: 1px solid rgba(0, 119, 182, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(0, 119, 182, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .section-card:hover:not(.tilt-active)::before {
+            transform: translateX(100%);
+        }
+        .section-card:hover:not(.tilt-active) {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 119, 182, 0.2), 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 119, 182, 0.15);
+        }
+        .section-card.in-view,
+        .section-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .custom-gradient {
+            background: linear-gradient(135deg, #0077b6 0%, #0096c7 40%, #00b4d8 80%, #48cae4 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 119, 182, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+        }
+        .custom-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, #0077b6, #00b4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        .tab-button {
+            position: relative;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .tab-button.active {
+            background-color: #0077b6;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 119, 182, 0.25);
+            transform: translateY(-2px);
+        }
+        .tab-button:hover:not(.active) {
+            background-color: rgba(0, 119, 182, 0.05);
+            transform: translateY(-1px);
+        }
+        .tab-button:active {
+            transform: translateY(0);
+        }
+        
+        /* Tab pane transitions */
+        .tab-pane {
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out;
+            display: block;
+        }
+        .tab-pane.hidden {
+            display: none;
+        }
+
+        /* ستايل لبطاقة الأمثلة التفاعلية */
+        .example-toggle-button {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            outline: none;
+            border: 2px solid transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .example-toggle-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        .example-toggle-button:hover::before {
+            left: 100%;
+        }
+        .example-toggle-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-color: currentColor;
+        }
+        .example-toggle-button:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        .example-toggle-button:focus {
+            outline: 3px solid rgba(0, 119, 182, 0.3);
+            outline-offset: 2px;
+        }
+        .example-toggle-button i {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        .example-content {
+            max-height: 0 !important;
+            overflow: hidden;
+            opacity: 0;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            margin-top: 0 !important;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                        opacity 0.5s ease-in-out, 
+                        padding-top 0.5s ease-in-out,
+                        padding-bottom 0.5s ease-in-out,
+                        margin-top 0.5s ease-in-out;
+            display: block;
+        }
+        .example-content.expanded {
+            max-height: 2000px !important; /* قيمة كبيرة جداً لضمان العرض */
+            opacity: 1 !important;
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            margin-top: 0.5rem !important;
+        }
+
+        /* mobile menu simple animation */
+        #mobile-menu {
+            transition: all 0.3s ease;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Smooth transitions for header */
+        header {
+            transition: box-shadow 0.3s ease;
+        }
+        
+        /* Enhanced hover effects */
+        a[href^="#"] {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        a[href^="#"]:hover {
+            color: #0077b6;
+        }
+        a[href^="#"]::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            right: 0;
+            background-color: #0077b6;
+            transition: width 0.3s ease;
+        }
+        a[href^="#"]:hover::after {
+            width: 100%;
+        }
+        
+        /* Advanced animations and effects */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Gradient text animation */
+        .text-gradient {
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        
+        /* Icon animations */
+        i.fas, i.far {
+            transition: transform 0.3s ease;
+        }
+        
+        .section-card:hover i.fas,
+        .section-card:hover i.far {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        /* Number badges animation */
+        span.font-mono {
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        /* Card glow effect */
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #0077b6, #00b4d8);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .section-card:hover::before {
+            opacity: 0.3;
+        }
+        
+        /* Button ripple effect */
+        .example-toggle-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .example-toggle-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .example-toggle-button:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #0077b6, #00b4d8);
+            transform-origin: top;
+            z-index: 1000;
+            transition: transform 0.1s ease;
+        }
+        
+        /* Floating elements */
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Section titles animation */
+        section h3 {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(to left, #0077b6, #00b4d8);
+            transition: width 1s ease;
+        }
+        
+        section h3.in-view::after {
+            width: 100%;
+        }
+        
+        /* Footer enhanced styling */
+        footer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Enhanced intro section */
+        #intro-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: rotate 15s linear infinite;
+        }
+        
+        /* Stagger animation for cards */
+        .section-card:nth-child(1) { transition-delay: 0.1s; }
+        .section-card:nth-child(2) { transition-delay: 0.2s; }
+        .section-card:nth-child(3) { transition-delay: 0.3s; }
+        .section-card:nth-child(4) { transition-delay: 0.4s; }
+        
+        /* Animate class for footer elements */
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+        
+        /* Enhanced tab button */
+        .tab-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .tab-button.active::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Particle effect on hover */
+        .section-card {
+            position: relative;
+        }
+        
+        /* Enhanced card borders */
+        .section-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(0, 119, 182, 0.1), rgba(0, 180, 216, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .section-card:hover::after {
+            opacity: 1;
+        }
+        
+        /* Enhanced header on scroll */
+        header.scrolled {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+        
+        /* Typing effect animation */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+        
+        /* Cursor blink */
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+        
+        /* Enhanced intro section text */
+        #intro-section h2 {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #intro-section h2::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: white;
+            animation: blink 1s infinite;
+        }
+        
+        /* Smooth transitions for all interactive elements */
+        button, a, .section-card {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Loading animation */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Enhanced mobile menu */
+        #mobile-menu {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 0 0 1rem 1rem;
+        }
+        
+        /* Gradient background animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 119, 182, 0.05) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Enhanced example content */
+        .example-content {
+            position: relative;
+        }
+        
+        .example-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(to bottom, currentColor, transparent);
+            transition: height 0.45s ease;
+        }
+        
+        .example-content.expanded::before {
+            height: 100%;
+        }
+        
+        /* Smooth number counter animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Enhanced footer icon */
+        .float-animation {
+            transition: transform 0.3s ease;
+        }
+        
+        .float-animation:hover {
+            transform: scale(1.1) rotate(360deg);
+            transition: transform 0.6s ease;
+        }
+        
+        /* Card tilt effect */
+        .section-card {
+            transform-style: preserve-3d;
+        }
+        
+        /* Tilt effect is handled by JavaScript, so we don't need CSS hover for tilt */
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل (Navigation Bar) -->
+    <header class="bg-white/98 backdrop-blur-lg shadow-xl sticky top-0 z-20 border-b-2 border-blue-200/50">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gradient flex items-center">
+            <i class="fas fa-desktop ml-3"></i>
+            <span>صيانة الحاسب</span>
+        </h1>
+
+        <!-- desktop links -->
+        <div class="hidden md:flex items-center space-x-4 space-x-reverse">
+            <a href="#definition" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">التعريف</a>
+            <a href="#types" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">الأنواع</a>
+            <a href="#techniques" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">التنظيم</a>
+            <a href="#client-skills" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">مهارات العميل</a>
+            <a href="#steps" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">خطوات الحل</a>
+            <a href="#tools" class="text-gray-700 hover:text-blue-600 font-medium transition duration-300">الأدوات</a>
+        </div>
+
+        <!-- mobile menu button -->
+        <div class="md:hidden">
+            <button id="mobile-menu-button" aria-expanded="false" aria-controls="mobile-menu" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <svg id="hamburger" class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="md:hidden px-4 pb-4 hidden">
+        <div class="flex flex-col space-y-2">
+            <a href="#definition" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">التعريف</a>
+            <a href="#types" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">الأنواع</a>
+            <a href="#techniques" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">التنظيم</a>
+            <a href="#client-skills" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">مهارات العميل</a>
+            <a href="#steps" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">خطوات الحل</a>
+            <a href="#tools" class="block py-2 px-3 rounded-md text-gray-700 hover:bg-gray-100">الأدوات</a>
+        </div>
+    </div>
+</header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- قسم المقدمة - بطاقة ترحيب عصرية -->
+        <div class="mb-16 p-10 rounded-3xl custom-gradient text-white shadow-2xl relative overflow-hidden" id="intro-section">
+            <div class="relative z-10">
+            <h2 class="text-5xl font-black mb-4 flex items-center">
+                    <i class="fas fa-desktop mr-3 text-white/90"></i>
+                الفصل الأول: صيانة الحاسب (Computer Maintenance)
+            </h2>
+                <p class="text-xl opacity-95 leading-relaxed border-t border-white/30 pt-4">
+                مرحباً بك! هنا تجد شرحاً كاملاً ومفصلاً لأساسيات صيانة الحاسب، مصمماً ليكون مرجعك الأكثر ترتيباً وتفاعلية.
+            </p>
+            </div>
+        </div>
+
+        <!-- أولاً: تعريف صيانة الحاسب -->
+        <section id="definition" class="mb-20">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-book-open text-blue-500 ml-3"></i>
+                أولاً: تعريف صيانة الحاسب
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- التعريف اللغوي -->
+                <div class="bg-white p-8 section-card">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-language text-yellow-500 ml-2"></i>
+                        1- التعريف اللغوي
+                    </h4>
+                    <ul class="space-y-3 pr-4 text-gray-600">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-black text-xl ml-2">•</span>
+                            <p>**صيانة:** مصدر صان، وتعني **حفظ ووقاية** (المعجم الرائد).</p>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-black text-xl ml-2">•</span>
+                            <p>**صِيَانَةٌ:** حفظ الكتب ووقايتها، صيانة آلات المعمل (المعجم الغني).</p>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- التعريف الاصطلاحي -->
+                <div class="bg-white p-8 section-card">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                        <i class="fas fa-tools text-green-500 ml-2"></i>
+                        2- التعريف الاصطلاحي
+                    </h4>
+                    <p class="text-gray-600 leading-relaxed mb-4 border-b pb-4">
+                        **بمعنى عام:** "أي نشاط مثل الاختبار، القياس، الاستبدال، الضبط، والإصلاحات، التي يقصد منها استعادة أو إبقاء وحدة وظيفية في وضعية محددة تتيح لها أداء الوظائف المطلوبة منها".
+                    </p>
+                    <div class="p-4 bg-blue-50 rounded-lg border-r-4 border-blue-400">
+                        <p class="font-bold text-blue-800">تعريف المقرر (صيانة الحاسب):</p>
+                        <p class="text-blue-700 text-sm">
+                            توظيف المهارات والخبرات في **تجنب مشكلات الحاسب المتوقعة** باتباع الإجراءات العلمية المقننة، والتي تمنع أو تحد من تفاقم المشكلات، وتشمل التعامل مع المكونات المادية والبرمجية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ثانياً: أهم أنواع الصيانة مع أمثلة عملية -->
+        <section id="types" class="mb-20">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-toolbox text-blue-500 ml-3"></i>
+                ثانياً: أهم أنواع الصيانة (مع أمثلة تطبيقية)
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- 1- الصيانة الطارئة (الإسعافية) -->
+                <div class="bg-white p-6 section-card border-t-8 border-red-500 hover:border-red-600">
+                    <h4 class="text-xl font-bold text-red-600 mb-3 flex items-center">
+                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                        1- الطارئة (الإسعافية)
+                    </h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        إصلاح الآلات نتيجة **عطل مفاجئ وتوقف فوري** عن العمل.
+                    </p>
+                    <button class="example-toggle-button w-full bg-red-100 text-red-700 hover:bg-red-200 py-2 rounded-lg text-sm font-semibold" data-target="example-1">
+                        <i class="fas fa-chevron-down text-xs ml-1"></i> مثال عملي 
+                    </button>
+                    <div id="example-1" class="example-content bg-gradient-to-l from-red-50 to-red-100/50 rounded-xl mt-2 p-4 text-sm text-red-900 border-r-4 border-red-500 shadow-sm">
+                        <p class="font-bold mb-1">الموقف العملي:</p>
+                        <p>توقف الحاسب عن العمل بشكل مفاجئ وظهور "شاشة الموت الزرقاء" (BSOD) أثناء عمل العميل على مستند هام، مما أدى إلى فقدان بياناته.</p>
+                        <p class="font-bold mt-2">الإجراء:</p>
+                        <p>تتم محاولة سريعة لتشخيص العطل واستبدال القطعة المتضررة (غالباً ذاكرة RAM أو القرص الصلب) بشكل فوري لإعادة تشغيل النظام بأسرع وقت.</p>
+                    </div>
+                </div>
+
+                <!-- 2- الصيانة التصحيحية (العلاجية أو المخططة) -->
+                <div class="bg-white p-6 section-card border-t-8 border-orange-500 hover:border-orange-600">
+                    <h4 class="text-xl font-bold text-orange-600 mb-3 flex items-center">
+                        <i class="fas fa-medkit ml-2"></i>
+                        2- التصحيحية (العلاجية)
+                    </h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        إصلاح الآلات **حسب خطة زمنية** لإعادة استعمال الأجزاء أو لعمليات الضبط والمعايرة المجدولة.
+                    </p>
+                    <button class="example-toggle-button w-full bg-orange-100 text-orange-700 hover:bg-orange-200 py-2 rounded-lg text-sm font-semibold" data-target="example-2">
+                        <i class="fas fa-chevron-down text-xs ml-1"></i> مثال عملي
+                    </button>
+                    <div id="example-2" class="example-content bg-gradient-to-l from-orange-50 to-orange-100/50 rounded-xl mt-2 p-4 text-sm text-orange-900 border-r-4 border-orange-500 shadow-sm">
+                        <p class="font-bold mb-1">الموقف العملي:</p>
+                        <p>لوحة المفاتيح (الكيبورد) تتعطل فيها بعض الأزرار بسبب تراكم الأوساخ. تم إدراجها في خطة الصيانة الأسبوعية.</p>
+                        <p class="font-bold mt-2">الإجراء:</p>
+                        <p>تفكيك لوحة المفاتيح وتنظيف الأزرار المتضررة أو استبدالها في وقت محدد مسبقًا بدلاً من انتظار العطل الكلي.</p>
+                    </div>
+                </div>
+
+                <!-- 3- الصيانة الوقائية (Preventive Maintenance) -->
+                <div class="bg-white p-6 section-card border-t-8 border-green-500 hover:border-green-600">
+                    <h4 class="text-xl font-bold text-green-600 mb-3 flex items-center">
+                        <i class="fas fa-shield-alt ml-2"></i>
+                        3- الوقائية (المنع)
+                    </h4>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                        فحوصات وخدمات **دورية ومنتظمة** لمعالجة أي قصور قبل حدوث العطل.
+                    </p>
+                    <button class="example-toggle-button w-full bg-green-100 text-green-700 hover:bg-green-200 py-2 rounded-lg text-sm font-semibold" data-target="example-3">
+                        <i class="fas fa-chevron-down text-xs ml-1"></i> مثال عملي
+                    </button>
+                    <div id="example-3" class="example-content bg-gradient-to-l from-green-50 to-green-100/50 rounded-xl mt-2 p-4 text-sm text-green-900 border-r-4 border-green-500 shadow-sm">
+                        <p class="font-bold mb-1">الموقف العملي:</p>
+                        <p>جهاز حاسب يعمل بكفاءة، لكن تم تحديد جدول لتنظيفه دورياً.</p>
+                        <p class="font-bold mt-2">الإجراء:</p>
+                        <p>استخدام الهواء المضغوط لتنظيف مروحة المعالج (CPU Fan) ومخارج التهوية كل 3 أشهر لمنع ارتفاع الحرارة المفاجئ الذي قد يسبب عطلاً.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مقارنة الأنواع -->
+            <div class="mt-8 bg-blue-50 p-6 rounded-xl border-r-8 border-blue-500 shadow-lg">
+                <h4 class="text-2xl font-bold text-blue-800 mb-3 flex items-center">
+                    <i class="fas fa-lightbulb text-blue-500 ml-2"></i>
+                    مقارنة متعمقة بين أنواع الصيانة
+                </h4>
+                <div id="maintenance-comparison" class="text-gray-700 space-y-2 pr-4">
+                    <p class="text-sm">
+                        • **الوقائية (Preventive):** هدفها **منع الخطأ** من الظهور عبر الفحص الدوري والخدمة المجدولة.
+                    </p>
+                    <p class="text-sm">
+                        • **التنبئية (Predictive - PdM):** هدفها **التنبؤ بالوقت** الأمثل للصيانة لتوفير التكلفة، وتتم عند وجود داعٍ لذلك.
+                    </p>
+                    <p class="text-sm">
+                        • **الإصلاح (Repair):** المعالجة الفورية للعطل الفعلي لإعادة الجهاز لحالته الأصلية.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ثالثاً: أساليب وتقنيات تنظيم الصيانة -->
+        <section id="techniques" class="mb-20">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-cogs text-blue-500 ml-3"></i>
+                ثالثاً: أساليب وتقنيات تنظيم الصيانة
+            </h3>
+
+            <!-- تبويبات تفاعلية للأساليب والتقنيات -->
+            <div class="bg-white p-8 section-card">
+                <div class="flex border-b border-gray-200">
+                    <button class="tab-button active px-6 py-3 text-lg font-semibold rounded-t-lg transition duration-200" data-tab="methods" role="tab" aria-selected="true" aria-controls="methods">
+                        أساليب التنظيم
+                    </button>
+                    <button class="tab-button px-6 py-3 text-lg font-semibold text-gray-600 hover:bg-gray-100 rounded-t-lg transition duration-200" data-tab="techniques-tab" role="tab" aria-selected="false" aria-controls="techniques-tab">
+                        تقنيات التنظيم
+                    </button>
+                </div>
+
+                <div id="tab-content" class="pt-6">
+                    <!-- محتوى أساليب التنظيم -->
+                    <div id="methods" class="tab-pane" role="tabpanel" style="opacity: 1;">
+                        <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                            <div class="border-r-4 pr-4 border-blue-400">
+                                <p class="font-bold text-xl text-blue-700 mb-1 flex items-center">
+                                    <i class="fas fa-sitemap ml-2"></i>
+                                    التنظيم المركزي
+                                </p>
+                                <p class="text-sm">
+                                    إسناد جميع أعمال الصيانة إلى **تنظيم مركزي واحد**. يتميز بالشمولية والكفاءة العالية في المؤسسات الكبيرة.
+                                </p>
+                            </div>
+                            <div class="border-r-4 pr-4 border-blue-400">
+                                <p class="font-bold text-xl text-blue-700 mb-1 flex items-center">
+                                    <i class="fas fa-layer-group ml-2"></i>
+                                    التنظيم اللامركزي
+                                </p>
+                                <p class="text-sm">
+                                    كل قسم يمتلك **فريق صيانة خاص به**. سهل التطبيق لكنه قد يكون أقل كفاءة مقارنة بالمركزي.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- محتوى تقنيات التنظيم -->
+                    <div id="techniques-tab" class="tab-pane hidden" role="tabpanel">
+                        <div class="grid md:grid-cols-2 gap-6 text-gray-700">
+                            <div class="border-r-4 pr-4 border-green-500">
+                                <p class="font-bold text-xl text-green-700 mb-1 flex items-center">
+                                    <i class="fas fa-pencil-alt ml-2"></i>
+                                    الطريقة البدائية (اليدوية)
+                                </p>
+                                <p class="text-sm">
+                                    مراقبة ومتابعة أعمال الصيانة بطريقة تقليدية من خلال المشرفين والملاحظين (تعتمد على المجهود البشري).
+                                </p>
+                            </div>
+                            <div class="border-r-4 pr-4 border-green-500">
+                                <p class="font-bold text-xl text-green-700 mb-1 flex items-center">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    معالجة البيانات إلكترونياً
+                                </p>
+                                <p class="text-sm">
+                                    استخدام أنظمة إلكترونية (غرف تحكم ولوحات قيادة) للسيطرة القوية ومراقبة خطوط الإنتاج والآلات (فعالية عالية).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- رابعاً: مهارات التعامل مع العميل -->
+        <section id="client-skills" class="mb-20">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-handshake text-blue-500 ml-3"></i>
+                رابعاً: مهارات التعامل مع العميل
+            </h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                
+                <!-- 1- الحصول على الأجوبة -->
+                <div class="bg-white p-6 section-card border-l-4 border-indigo-500 hover:shadow-indigo-200">
+                    <h4 class="text-xl font-bold text-indigo-600 mb-3 flex items-center">1. الأجوبة الدقيقة</h4>
+                    <p class="text-gray-600 text-sm">تجنب الأسئلة الاتهامية، طرح الأسئلة غير المباشرة أولاً، واستخدام لغة بسيطة دون تعالي.</p>
+                </div>
+
+                <!-- 2- الالتزام الأخلاقي -->
+                <div class="bg-white p-6 section-card border-l-4 border-indigo-500 hover:shadow-indigo-200">
+                    <h4 class="text-xl font-bold text-indigo-600 mb-3 flex items-center">2. الالتزام الأخلاقي</h4>
+                    <p class="text-gray-600 text-sm">الأمانة وكتمان المعلومات الشخصية للعميل، واستخدامها فقط لحل المشكلة.</p>
+                </div>
+
+                <!-- 3- إبداء الاحترام للعميل -->
+                <div class="bg-white p-6 section-card border-l-4 border-indigo-500 hover:shadow-indigo-200">
+                    <h4 class="text-xl font-bold text-indigo-600 mb-3 flex items-center">3. الاحترام والانتباه</h4>
+                    <p class="text-gray-600 text-sm">استيعاب حالة ضيق العميل، نبرة صوت هادئة، وعدم التقليل أو تضخيم المشكلة.</p>
+                </div>
+
+                <!-- 4- التأكيد والجزم -->
+                <div class="bg-white p-6 section-card border-l-4 border-indigo-500 hover:shadow-indigo-200">
+                    <h4 class="text-xl font-bold text-indigo-600 mb-3 flex items-center">4. التأكيد والجزم</h4>
+                    <p class="text-gray-600 text-sm">الحصول على معلومات مؤكدة، وإيصال سبب المشكلة للعميل بلباقة لضمان تفهمه وتجنبه لأسبابها مستقبلاً.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- خامساً: الخطوات المنهجية لاكتشاف وحل مشكلات الحاسب مع مثال متسلسل -->
+        <section id="steps" class="mb-20">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-clipboard-list text-blue-500 ml-3"></i>
+                خامساً: الخطوات المنهجية لحل المشكلات
+            </h3>
+            
+            <!-- ملاحظات أولية قبل البدء - تصميم أيقوني -->
+            <div class="bg-red-50 p-6 rounded-xl mb-8 flex items-center border-r-8 border-red-500 shadow-md">
+                <div class="text-3xl text-red-600 ml-4">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="text-gray-700">
+                    <span class="font-bold text-red-800">ملاحظات أساسية:</span> يجب توفر المرونة والخبرة، وتجهيز الأدوات (**FRU**)، و**ضرورة عمل النسخ الاحتياطي (Backup)** قبل أي تدخل.
+                </div>
+            </div>
+
+            <!-- خطوات الحل - تصميم بطاقات متسلسلة -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 1- تحديد المشكلة وتحليلها -->
+                <div class="bg-white p-6 section-card border-t-8 border-purple-500">
+                    <h4 class="text-2xl font-black text-purple-600 mb-3 flex items-center">
+                        <span class="text-4xl ml-2 font-mono">①</span>
+                        التحديد والتحليل
+                    </h4>
+                    <p class="text-gray-600 text-sm font-semibold mb-2">
+                        المشكلة: الحاسب يعمل ببطء شديد وتتعطل التطبيقات أحياناً.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 pr-4 text-gray-600 text-sm">
+                        <li>**جمع المعلومات:** العميل قام بتثبيت برنامج تصميم جديد مؤخراً.</li>
+                        <li>**وضع الاحتمالات:** 1. البرنامج الجديد يستهلك الموارد. 2. الذاكرة العشوائية (RAM) غير كافية. 3. القرص الصلب ممتلئ.</li>
+                        <li>**التقسيم:** البدء بفحص إدارة المهام لاستهلاك الموارد.</li>
+                    </ul>
+                </div>
+
+                <!-- 2- عملية الفحص -->
+                <div class="bg-white p-6 section-card border-t-8 border-purple-500">
+                    <h4 class="text-2xl font-black text-purple-600 mb-3 flex items-center">
+                        <span class="text-4xl ml-2 font-mono">②</span>
+                        إجراء الفحص
+                    </h4>
+                    <p class="text-gray-600 text-sm font-semibold mb-2">
+                        الاحتمال الأبسط: البرنامج الجديد يستهلك الموارد.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 pr-4 text-gray-600 text-sm">
+                        <li>**الإجراء 1:** إغلاق برنامج التصميم. (النتيجة: التحسن طفيف)</li>
+                        <li>**الإجراء 2:** فحص استخدام الذاكرة RAM. (النتيجة: الذاكرة ممتلئة بنسبة 95%).</li>
+                        <li>**الإجراء 3:** التحقق من القرص الصلب. (النتيجة: لا يوجد مساحة كافية).</li>
+                        <li>**التوثيق:** تم تحديد أن المشكلة الأساسية هي امتلاء الذاكرة RAM.</li>
+                    </ul>
+                </div>
+
+                <!-- 3- حل المشكلة -->
+                <div class="bg-white p-6 section-card border-t-8 border-purple-500">
+                    <h4 class="text-2xl font-black text-purple-600 mb-3 flex items-center">
+                        <span class="text-4xl ml-2 font-mono">③</span>
+                        حل المشكلة والمعالجة
+                    </h4>
+                    <p class="text-gray-600 text-sm font-semibold mb-2">
+                        الحل المقترح: ترقية الذاكرة وزيادة مساحة القرص.
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 pr-4 text-gray-600 text-sm">
+                        <li>**التطبيق:** ترقية الذاكرة RAM من 4 جيجابايت إلى 8 جيجابايت.</li>
+                        <li>**الاختبار:** تشغيل برنامج التصميم ومهام العميل الأخرى. (النتيجة: أداء ممتاز).</li>
+                        <li>**التوثيق النهائي:** توثيق أن بطء الجهاز ناتج عن **نقص الذاكرة RAM** وأن الحل تم بنجاح.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- سادساً: أهم أدوات صيانة الحاسب -->
+        <section id="tools">
+            <h3 class="text-4xl font-extrabold mb-8 text-gray-800 border-b-4 border-blue-400 pb-3 flex items-center">
+                <i class="fas fa-wrench text-blue-500 ml-3"></i>
+                سادساً: أهم أدوات الصيانة
+            </h3>
+            
+            <!-- الأدوات - تصميم مصفوفة أيقونية -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- 1. الأدوات المادية -->
+                <div class="bg-white p-8 section-card border-l-4 border-yellow-500 hover:shadow-yellow-200">
+                    <h4 class="text-2xl font-bold text-yellow-800 mb-4 flex items-center">
+                        <i class="fas fa-hard-hat ml-2"></i>
+                        الأدوات المادية الأساسية
+                    </h4>
+                    <ul class="space-y-2 text-gray-600 text-sm pr-4">
+                        <li class="flex items-center"><i class="fas fa-book-open text-yellow-600 ml-2"></i> دليل المستخدم.</li>
+                        <li class="flex items-center"><i class="fas fa-screwdriver text-yellow-600 ml-2"></i> مفكات (Phillips/Torx).</li>
+                        <li class="flex items-center"><i class="fas fa-hand-lizard text-yellow-600 ml-2"></i> سوار مضاد للكهرباء (ESD). </li>
+                        <li class="flex items-center"><i class="fas fa-tachometer-alt text-yellow-600 ml-2"></i> جهاز قياس (Avometer).</li>
+                    </ul>
+                </div>
+
+                <!-- 2. أدوات التنظيف -->
+                <div class="bg-white p-8 section-card border-l-4 border-cyan-500 hover:shadow-cyan-200">
+                    <h4 class="text-2xl font-bold text-cyan-800 mb-4 flex items-center">
+                        <i class="fas fa-broom ml-2"></i>
+                        أدوات التنظيف والصيانة
+                    </h4>
+                    <ul class="space-y-2 text-gray-600 text-sm pr-4">
+                        <li class="flex items-center"><i class="fas fa-brush text-cyan-600 ml-2"></i> فرشاة ناعمة.</li>
+                        <li class="flex items-center"><i class="fas fa-fan text-cyan-600 ml-2"></i> جهاز شفط أتربة (معتدل).</li>
+                        <li class="flex items-center"><i class="fas fa-wind text-cyan-600 ml-2"></i> عبوة هواء مضغوط.</li>
+                        <li class="flex items-center"><i class="fas fa-bottle-droplet text-cyan-600 ml-2"></i> منظف معتمد أو خليط الخل.</li>
+                    </ul>
+                </div>
+                
+                <!-- 3. الأدوات البرمجية -->
+                <div class="bg-white p-8 section-card border-l-4 border-lime-500 hover:shadow-lime-200">
+                    <h4 class="text-2xl font-bold text-lime-800 mb-4 flex items-center">
+                        <i class="fas fa-cogs ml-2"></i>
+                        الأدوات البرمجية
+                    </h4>
+                    <ul class="space-y-2 text-gray-600 text-sm pr-4">
+                        <li class="flex items-center"><i class="fas fa-hdd text-lime-600 ml-2"></i> وسائط تخزين سليمة وآمنة.</li>
+                        <li class="flex items-center"><i class="fas fa-download text-lime-600 ml-2"></i> نُسخ أصلية من النظم والتطبيقات.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- شريط التقدم (Scroll Progress Bar) -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+    
+    <!-- التذييل (Footer) -->
+    <footer class="custom-gradient text-white mt-20 rounded-t-3xl shadow-inner relative overflow-hidden">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- معلومات المبرمج -->
+            <div class="mb-8 animate-fadeInUp">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-full p-4 float-animation">
+                        <i class="fas fa-code text-3xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">مبرمج الموقع: اسماعيل سيد</h3>
+                <p class="text-lg opacity-95 mb-6">
+                    <i class="fas fa-user-tie ml-2"></i>
+                    مطور ويب متخصص في تصميم المواقع التفاعلية والأنيقة
+                </p>
+            </div>
+            
+            <!-- الهدف من الموقع -->
+            <div class="mb-8 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 animate-fadeInUp" style="animation-delay: 0.2s;">
+                <h4 class="text-xl font-bold mb-4 flex items-center justify-center">
+                    <i class="fas fa-bullseye ml-2"></i>
+                    الهدف من الموقع
+                </h4>
+                <p class="leading-relaxed text-lg">
+                    هذا الموقع تم إنشاؤه بهدف توفير <strong>مرجع تعليمي شامل وعصري</strong> لطلاب ومهتمي صيانة الحاسب، 
+                    حيث يجمع بين <strong>الدقة العلمية</strong> و<strong>التصميم التفاعلي</strong> لتحسين تجربة التعلم. 
+                    نهدف إلى تقديم المعلومات بشكل واضح ومنظم يساعد على الفهم السريع والاحتفاظ بالمعرفة بشكل أفضل.
+                </p>
+            </div>
+            
+            <!-- مصدر المحتوى -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 animate-fadeInUp" style="animation-delay: 0.4s;">
+                <h4 class="text-xl font-bold mb-4 flex items-center justify-center">
+                    <i class="fas fa-book ml-2"></i>
+                    مصدر المحتوى
+                </h4>
+                <p class="leading-relaxed text-lg mb-4">
+                    جميع المحتويات التعليمية الموجودة في هذا الموقع مأخوذة من كتاب:
+                </p>
+                <div class="bg-white/20 rounded-xl p-4 text-center">
+                    <p class="text-xl font-bold mb-2">
+                        <i class="fas fa-graduation-cap ml-2 text-yellow-300"></i>
+                        الدكتور رزق علي احمد
+                    </p>
+                    <p class="opacity-90">
+                        كتاب صيانة الحاسب - الفصل الأول
+                    </p>
+                </div>
+            </div>
+            
+            <!-- حقوق النشر -->
+            <div class="mt-8 pt-6 border-t border-white/20 text-center animate-fadeInUp" style="animation-delay: 0.6s;">
+                <p class="text-sm opacity-80">
+                    <i class="fas fa-heart text-red-300 ml-1"></i>
+                    تم التصميم والبرمجة بحب واهتمام | جميع الحقوق محفوظة © 2024
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript لتمكين التنقل السلس والتفاعلات -->
+    <script>
+        // Smooth scroll and close mobile menu on link click
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetSelector = this.getAttribute('href');
+                if (!targetSelector || targetSelector === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(targetSelector);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    const mobileMenuButton = document.getElementById('mobile-menu-button');
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.setAttribute('aria-expanded', 'false');
+                        const hamburger = document.getElementById('hamburger');
+                        if (hamburger) {
+                            hamburger.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>';
+                        }
+                    }
+                }
+            });
+        });
+
+        // Mobile menu toggle with improved animation
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger');
+        
+        if (mobileMenuButton && mobileMenu) {
+            let isMenuOpen = false;
+            
+            mobileMenuButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                isMenuOpen = !isMenuOpen;
+                
+                if (isMenuOpen) {
+                    mobileMenu.classList.remove('hidden');
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.transform = 'translateY(-10px)';
+                    
+                    setTimeout(() => {
+                        mobileMenu.style.transition = 'all 0.3s ease';
+                        mobileMenu.style.opacity = '1';
+                        mobileMenu.style.transform = 'translateY(0)';
+                    }, 10);
+                    
+                    mobileMenuButton.setAttribute('aria-expanded', 'true');
+                    if (hamburger) {
+                        hamburger.style.transform = 'rotate(90deg)';
+                        setTimeout(() => {
+                            hamburger.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+                            hamburger.style.transform = '';
+                        }, 150);
+                    }
+                } else {
+                    mobileMenu.style.opacity = '0';
+                    mobileMenu.style.transform = 'translateY(-10px)';
+                    
+                    setTimeout(() => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.style.transition = '';
+                    }, 300);
+                    
+                    mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    if (hamburger) {
+                        hamburger.style.transform = 'rotate(-90deg)';
+                        setTimeout(() => {
+                            hamburger.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>';
+                            hamburger.style.transform = '';
+                        }, 150);
+                    }
+                }
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (isMenuOpen && 
+                    !mobileMenu.contains(e.target) && 
+                    !mobileMenuButton.contains(e.target)) {
+                    mobileMenuButton.click();
+                }
+            });
+        }
+
+        // Tab switching functionality with improved feedback - COMPLETELY FIXED
+        function initTabButtons() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            console.log('Initializing tab buttons, found:', tabButtons.length);
+            
+            if (tabButtons.length > 0) {
+                tabButtons.forEach((button, index) => {
+                    const targetTab = button.getAttribute('data-tab');
+                    console.log(`Tab button ${index + 1}: data-tab="${targetTab}"`);
+                    
+                    if (!targetTab) {
+                        console.error('Tab button missing data-tab:', button);
+                        return;
+                    }
+                    
+                    // Remove any existing listeners
+                    const newButton = button.cloneNode(true);
+                    button.parentNode.replaceChild(newButton, button);
+                    
+                    newButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        const targetTabId = this.getAttribute('data-tab');
+                        console.log('Tab button clicked, target:', targetTabId);
+                        
+                        // Prevent double-click on same tab
+                        if (this.classList.contains('active')) {
+                            console.log('Tab already active, returning');
+                            return;
+                        }
+                        
+                        // Get all buttons and panes fresh
+                        const allTabButtons = document.querySelectorAll('.tab-button');
+                        const allPanes = document.querySelectorAll('.tab-pane');
+                        
+                        // Remove active class from all buttons
+                        allTabButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                            btn.setAttribute('aria-selected', 'false');
+                            btn.classList.add('text-gray-600');
+                            btn.classList.remove('text-white');
+                        });
+                        
+                        // Add active class to clicked button
+                        this.classList.add('active');
+                        this.setAttribute('aria-selected', 'true');
+                        this.classList.remove('text-gray-600');
+                        this.classList.add('text-white');
+                        
+                        // Hide ALL tab panes first
+                        allPanes.forEach(pane => {
+                            pane.style.opacity = '0';
+                            pane.style.transition = 'opacity 0.3s ease';
+                            setTimeout(() => {
+                                pane.classList.add('hidden');
+                                pane.style.display = 'none';
+                            }, 150);
+                        });
+                        
+                        // Show target tab pane after hiding others
+                        const targetPane = document.getElementById(targetTabId);
+                        if (targetPane) {
+                            console.log('Showing tab pane:', targetTabId);
+                            setTimeout(() => {
+                                targetPane.classList.remove('hidden');
+                                targetPane.style.display = 'block';
+                                targetPane.style.opacity = '0';
+                                setTimeout(() => {
+                                    targetPane.style.opacity = '1';
+                                }, 50);
+                            }, 200);
+                        } else {
+                            console.error('Tab pane not found:', targetTabId);
+                        }
+                    });
+                });
+            } else {
+                console.warn('No tab buttons found');
+            }
+        }
+        
+        // Initialize on DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initTabButtons);
+        } else {
+            initTabButtons();
+        }
+
+        // Example toggle buttons with improved feedback and fixed functionality - COMPLETELY FIXED
+        function initExampleButtons() {
+            const exampleButtons = document.querySelectorAll('.example-toggle-button');
+            console.log('Initializing example buttons, found:', exampleButtons.length);
+            
+            if (exampleButtons.length > 0) {
+                exampleButtons.forEach((button, index) => {
+                    // Remove any existing event listeners by cloning
+                    const newButton = button.cloneNode(true);
+                    button.parentNode.replaceChild(newButton, button);
+                    
+                    const targetId = newButton.getAttribute('data-target');
+                    console.log(`Button ${index + 1}: data-target="${targetId}"`);
+                    
+                    if (!targetId) {
+                        console.error('Button missing data-target:', newButton);
+                        return;
+                    }
+                    
+                    const targetContent = document.getElementById(targetId);
+                    if (!targetContent) {
+                        console.error('Target content not found:', targetId);
+                        return;
+                    }
+                    
+                    console.log(`Found target content for ${targetId}`);
+                    
+                    // Ensure initial state
+                    targetContent.classList.remove('expanded');
+                    targetContent.style.cssText = 'max-height: 0 !important; opacity: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; overflow: hidden; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);';
+                    
+                    newButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        console.log('Button clicked, target:', targetId);
+                        
+                        const icon = this.querySelector('i');
+                        const isExpanded = targetContent.classList.contains('expanded');
+                        
+                        // Add visual feedback
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 150);
+                        
+                        if (isExpanded) {
+                            // Collapse
+                            console.log('Collapsing:', targetId);
+                            targetContent.classList.remove('expanded');
+                            targetContent.style.cssText = 'max-height: 0 !important; opacity: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 0 !important; overflow: hidden; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);';
+                            
+                            if (icon) {
+                                icon.style.transform = 'rotate(0deg)';
+                                setTimeout(() => {
+                                    icon.classList.remove('fa-chevron-up');
+                                    icon.classList.add('fa-chevron-down');
+                                    icon.style.transform = '';
+                                }, 300);
+                            }
+                        } else {
+                            // Expand
+                            console.log('Expanding:', targetId);
+                            targetContent.classList.add('expanded');
+                            targetContent.style.cssText = 'max-height: 2000px !important; opacity: 1 !important; padding-top: 1rem !important; padding-bottom: 1rem !important; margin-top: 0.5rem !important; overflow: visible; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);';
+                            
+                            if (icon) {
+                                icon.style.transform = 'rotate(180deg)';
+                                setTimeout(() => {
+                                    icon.classList.remove('fa-chevron-down');
+                                    icon.classList.add('fa-chevron-up');
+                                    icon.style.transform = '';
+                                }, 300);
+                            }
+                        }
+                    });
+                });
+            } else {
+                console.warn('No example toggle buttons found');
+            }
+        }
+        
+        // Initialize on DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initExampleButtons);
+        } else {
+            initExampleButtons();
+        }
+
+        // Unified scroll animation for section cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('revealed')) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize: Show cards that are already in view on page load
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.section-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+                if (isInView) {
+                    card.classList.add('in-view');
+                }
+            });
+            
+            // Animate section titles
+            document.querySelectorAll('section h3').forEach(title => {
+                const rect = title.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    title.classList.add('in-view');
+                }
+            });
+        });
+
+        // Scroll progress indicator
+        const scrollProgress = document.getElementById('scroll-progress');
+        if (scrollProgress) {
+            window.addEventListener('scroll', function() {
+                const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (window.scrollY / windowHeight) * 100;
+                scrollProgress.style.transform = `scaleY(${scrolled / 100})`;
+            });
+        }
+
+        // Observe section titles for animation
+        const titleObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('section h3').forEach(title => {
+            titleObserver.observe(title);
+        });
+
+        // Parallax effect for intro section (only on desktop and when in view)
+        let introSection = document.getElementById('intro-section');
+        if (introSection && window.matchMedia('(min-width: 768px)').matches) {
+            let ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        const rect = introSection.getBoundingClientRect();
+                        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                            const scrolled = window.pageYOffset;
+                            const rate = scrolled * 0.3;
+                            introSection.style.transform = `translateY(${rate}px)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        }
+
+        // Add stagger animation delay to cards (only if not already set)
+        document.querySelectorAll('.section-card').forEach((card, index) => {
+            if (!card.style.transitionDelay) {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            }
+        });
+
+        // Header scroll effect
+        let header = document.querySelector('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Enhanced click animations with ripple effect (only for interactive buttons)
+        document.querySelectorAll('button:not(.example-toggle-button):not(.tab-button)').forEach(button => {
+            // Ensure button has relative positioning
+            if (getComputedStyle(button).position === 'static') {
+                button.style.position = 'relative';
+            }
+            button.style.overflow = 'hidden';
+            
+            button.addEventListener('click', function(e) {
+                // Prevent multiple ripples
+                const existingRipple = this.querySelector('.ripple');
+                if (existingRipple) {
+                    existingRipple.remove();
+                }
+                
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 2;
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Card tilt effect on mouse move (only on desktop)
+        if (window.matchMedia('(hover: hover)').matches) {
+            document.querySelectorAll('.section-card').forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = (y - centerY) / 25;
+                    const rotateY = (centerX - x) / 25;
+                    
+                    this.classList.add('tilt-active');
+                    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('tilt-active');
+                    this.style.transform = '';
+                });
+            });
+        }
+        
+        // Add sparkle effect to intro section
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'absolute';
+            sparkle.style.width = '4px';
+            sparkle.style.height = '4px';
+            sparkle.style.background = 'white';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.opacity = '0.8';
+            sparkle.style.boxShadow = '0 0 10px white';
+            
+            const introSection = document.getElementById('intro-section');
+            if (introSection) {
+                const rect = introSection.getBoundingClientRect();
+                sparkle.style.left = Math.random() * rect.width + 'px';
+                sparkle.style.top = Math.random() * rect.height + 'px';
+                
+                introSection.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.style.transition = 'all 2s ease';
+                    sparkle.style.transform = 'scale(0)';
+                    sparkle.style.opacity = '0';
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, 100);
+            }
+        }
+        
+        // Create sparkles periodically (only on desktop to avoid performance issues)
+        if (document.getElementById('intro-section') && window.matchMedia('(min-width: 768px)').matches) {
+            let sparkleInterval = null;
+            let isIntersecting = true;
+            
+            // Start sparkles when intro section is in view
+            function startSparkles() {
+                if (!sparkleInterval && isIntersecting) {
+                    sparkleInterval = setInterval(createSparkle, 500);
+                }
+            }
+            
+            function stopSparkles() {
+                if (sparkleInterval) {
+                    clearInterval(sparkleInterval);
+                    sparkleInterval = null;
+                }
+            }
+            
+            const introObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    isIntersecting = entry.isIntersecting;
+                    if (entry.isIntersecting) {
+                        startSparkles();
+                    } else {
+                        stopSparkles();
+                    }
+                });
+            }, { threshold: 0 });
+            
+            introObserver.observe(document.getElementById('intro-section'));
+            startSparkles(); // Start immediately if section is visible
+        }
+        
+        // Enhanced scroll reveal with stagger - use class instead of inline styles to avoid conflicts
+        const revealObserver = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting && !entry.target.classList.contains('revealed')) {
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                        entry.target.classList.add('in-view');
+                    }, index * 100);
+                    revealObserver.unobserve(entry.target);
+                    // Also stop observing with the main observer
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        // Observe all section cards with both observers for smooth animation
+        document.querySelectorAll('.section-card').forEach(card => {
+            if (!card.classList.contains('in-view') && !card.classList.contains('revealed')) {
+                observer.observe(card);
+                revealObserver.observe(card);
+            }
+        });
+
+        // Add ripple effect CSS dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s ease-out;
+                pointer-events: none;
+            }
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth reveal for footer elements
+        const footerObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('footer > div > div').forEach(el => {
+            footerObserver.observe(el);
+        });
+
+        // Debug and ensure buttons are working - Enhanced
+        function debugCheck() {
+            console.log('=== DEBUG CHECK ===');
+            
+            // Check tab buttons
+            const tabBtns = document.querySelectorAll('.tab-button');
+            console.log('Found tab buttons:', tabBtns.length);
+            tabBtns.forEach((btn, i) => {
+                console.log(`  Tab button ${i + 1}:`, btn.getAttribute('data-tab'), 'Active:', btn.classList.contains('active'));
+            });
+            
+            // Check example buttons
+            const exampleBtns = document.querySelectorAll('.example-toggle-button');
+            console.log('Found example buttons:', exampleBtns.length);
+            exampleBtns.forEach((btn, i) => {
+                console.log(`  Example button ${i + 1}:`, btn.getAttribute('data-target'));
+            });
+            
+            // Check tab panes
+            const tabPanes = document.querySelectorAll('.tab-pane');
+            console.log('Found tab panes:', tabPanes.length);
+            tabPanes.forEach(pane => {
+                console.log('  Tab pane:', pane.id, 'Hidden:', pane.classList.contains('hidden'), 'Display:', getComputedStyle(pane).display);
+            });
+            
+            // Check example contents
+            const exampleContents = document.querySelectorAll('.example-content');
+            console.log('Found example contents:', exampleContents.length);
+            exampleContents.forEach(content => {
+                console.log('  Example content:', content.id, 'Expanded:', content.classList.contains('expanded'), 'MaxHeight:', getComputedStyle(content).maxHeight);
+            });
+            console.log('=== END DEBUG ===');
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                debugCheck();
+                // Re-initialize after a short delay to ensure everything is ready
+                setTimeout(() => {
+                    initExampleButtons();
+                    initTabButtons();
+                    debugCheck();
+                }, 100);
+            });
+        } else {
+            debugCheck();
+            setTimeout(() => {
+                initExampleButtons();
+                initTabButtons();
+                debugCheck();
+            }, 100);
+        }
+    </script>
